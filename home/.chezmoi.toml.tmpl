@@ -1,0 +1,8 @@
+{{- /* Read the file, because the live hostname is wrong while installing from the ISO */ -}}
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+# Link to this repo instead of copying, so edits are live. Templates are still copied.
+mode = "symlink"
+
+[data]
+machine = {{ include "/etc/hostname" | trim | quote }}

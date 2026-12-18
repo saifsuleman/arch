@@ -1,0 +1,18 @@
+# Edit this with `chezmoi edit --apply ~/.config/noctalia/config.toml`.
+# Changes made in the Noctalia settings window are saved to
+# ~/.local/state/noctalia/settings.toml and override this file.
+
+[bar.default]
+margin_ends = 20
+
+[theme]
+source = "community"
+community_palette = "Rose Pine Moon"
+builtin = "Tokyo-Night"
+wallpaper_scheme = "m3-content"
+
+[wallpaper]
+directory = "{{ .chezmoi.homeDir }}/wallpapers"
+
+[wallpaper.default]
+path = "{{ .chezmoi.homeDir }}/wallpapers/nature.jpg"

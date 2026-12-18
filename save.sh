@@ -1,22 +1,30 @@
 #!/usr/bin/env bash
-# Snapshot package lists, /etc copies and noctalia settings, then commit and push.
+# Record new packages and /etc changes, then commit and push.
 # Usage: ./save.sh ["commit message"]      ./save.sh --no-commit  (refresh files only)
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
-# Explicitly installed packages only; dependencies come back by themselves
-pacman -Qqen > packages/pacman.txt
-{ pacman -Qqem || true; } | { grep -v -- '-debug$' || true; } > packages/aur.txt
+# Only adds. To drop a package everywhere, delete it from packages/ by hand.
+./pkgs.sh add
 
-# Reference copies of changed system files
-for f in /etc/pacman.conf /etc/default/grub /etc/mkinitcpio.conf \
-         /etc/X11/xorg.conf.d/00-keyboard.conf; do
-  [[ -r $f ]] && install -Dm644 "$f" ".$f"
-done
+# System files that arch-install.sh puts back. To track another, copy it into etc/ once.
+hardware=$(./hardware.sh)
+while IFS= read -r -d '' f; do
+  # This one names the NVIDIA modules, so only save it from an NVIDIA machine
+  [[ $f == mkinitcpio.conf && $hardware != *nvidia* ]] && continue
+  [[ -r /etc/$f ]] && install -Dm644 "/etc/$f" "etc/$f"
+done < <(cd etc && find . -type f -printf '%P\0')
 
-# Noctalia rewrites this file itself, so it's copied instead of symlinked
-noctalia="$HOME/.local/state/noctalia/settings.toml"
-[[ -r $noctalia ]] && install -Dm644 "$noctalia" state/noctalia/settings.toml
+# Only root can read this one, so only ask for sudo when it has changed
+snapper=/etc/snapper/configs/root
+if [[ -e $snapper && ( ! -e .$snapper || $snapper -nt .$snapper ) ]]; then
+  mkdir -p "$(dirname ".$snapper")"
+  if content=$(sudo cat "$snapper"); then
+    printf '%s\n' "$content" > ".$snapper"
+  else
+    echo "warning: $snapper not saved (needs sudo)"
+  fi
+fi
 
 [[ ${1:-} == --no-commit ]] && exit 0
 

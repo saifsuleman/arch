@@ -29,11 +29,9 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 // MONITOR
 // --------------------
 
-// The monitor defaults to 60 Hz, so ask for 300 Hz explicitly.
+// Set per machine in ~/dotfiles/home/.chezmoidata/machines.toml.
 // `niri msg outputs` lists the exact modes.
-output "DP-1" {
-    mode "2560x1440@300.000"
-}
+include "monitors.kdl"
 
 // --------------------
 // INPUT

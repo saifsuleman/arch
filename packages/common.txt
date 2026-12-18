@@ -1,9 +1,9 @@
-amd-ucode
 base
 base-devel
 bat
 btrfs-assistant
 btrfs-progs
+chezmoi
 clang
 discord
 efibootmgr
@@ -31,9 +31,7 @@ networkmanager
 niri
 noctalia
 noto-fonts-emoji
-nvidia-open
-nvidia-settings
-nvidia-utils
+openssh
 os-prober
 papirus-icon-theme
 reflector

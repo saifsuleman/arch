@@ -1,0 +1,6 @@
+NetworkManager.service
+sddm.service
+systemd-timesyncd.service
+grub-btrfsd.service
+snapper-cleanup.timer
+snapper-timeline.timer

@@ -1,0 +1,7 @@
+# What differs between machines, by hostname. Run `chezmoi apply` after editing.
+# Monitors not listed here get their preferred mode. `scale` is optional.
+
+[[machines.arch.monitors]]
+name = "DP-1"
+mode = "2560x1440"
+refresh = 300 # it defaults to 60 Hz

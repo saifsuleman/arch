@@ -29,13 +29,9 @@ hl.monitor({
     scale    = "auto",
 })
 
--- "preferred" picks 60 Hz on this monitor, so ask for 300 Hz explicitly.
-hl.monitor({
-    output   = "DP-1",
-    mode     = "2560x1440@300",
-    position = "auto",
-    scale    = "auto",
-})
+-- Set per machine in ~/dotfiles/home/.chezmoidata/machines.toml
+-- (not require(), which would look next to the real file in the repo)
+dofile(os.getenv("HOME") .. "/.config/hypr/monitors.lua")
 
 
 ---------------------

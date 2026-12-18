@@ -4,6 +4,7 @@ My Arch setup: configs, package lists, and an installer that rebuilds the
 machine from the live ISO.
 
 - `arch-install.sh` installs Arch from the live ISO
+- [`INSTALL.md`](INSTALL.md) explains how to do it all by hand, without the scripts
 - `install.sh` brings a running system in line with the repo
 - `save.sh` records new packages and `/etc` changes, then commits and pushes
 - `pkgs.sh` compares installed packages with the lists

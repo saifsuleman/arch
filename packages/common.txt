@@ -30,6 +30,7 @@ neovim
 networkmanager
 niri
 noctalia
+noto-fonts
 noto-fonts-emoji
 openssh
 os-prober
@@ -46,6 +47,7 @@ steam
 sudo
 tmux
 ttf-jetbrains-mono-nerd
+ttf-liberation
 vim
 vulkan-icd-loader
 zed

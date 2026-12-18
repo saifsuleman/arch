@@ -31,6 +31,15 @@ Noctalia reads `~/.config/noctalia/config.toml`. The settings window saves to
 `~/.local/state/noctalia/settings.toml`, which overrides it and isn't tracked. To keep
 a change made there, copy it into the template.
 
+## Keyboard layout
+
+Hyprland, niri and the login screen follow the system layout, which isn't tracked
+because it differs per machine. To change it, for example to UK:
+
+    sudo localectl set-keymap uk
+    sudo localectl set-x11-keymap gb pc105+inet "" terminate:ctrl_alt_bksp
+    chezmoi apply
+
 ## Packages
 
     ./pkgs.sh         # compare this machine with the lists
@@ -74,7 +83,8 @@ To track another system file, copy it into `etc/` at the same path once, and
 6. Reboot, log in, connect to the network, and run `~/dotfiles/install.sh` for the
    AUR packages.
 
-`./arch-install.sh --help` lists the other options.
+Add `--keyboard gb` for a UK layout; the default is `us`. `--help` lists the other
+options.
 
 On a machine that already runs Arch, clone the repo to `~/dotfiles` and run `install.sh`.
 

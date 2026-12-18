@@ -31,7 +31,7 @@ hl.monitor({
 
 -- Set per machine in ~/dotfiles/home/.chezmoidata/machines.toml
 -- (not require(), which would look next to the real file in the repo)
-dofile(os.getenv("HOME") .. "/.config/hypr/monitors.lua")
+dofile(os.getenv("HOME") .. "/.config/hypr/machine.lua")
 
 
 ---------------------
@@ -238,7 +238,7 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "us",
+        -- kb_layout is set in machine.lua
         kb_variant = "",
         kb_model   = "",
         kb_options = "",

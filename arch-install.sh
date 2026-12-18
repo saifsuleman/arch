@@ -15,6 +15,7 @@ Usage:
 
   --hostname NAME   required. Picks the settings in home/.chezmoidata/machines.toml
   --user NAME       default: saifs
+  --keyboard us|gb  default: us
   --timezone ZONE   default: Europe/London
   --swap SIZE       swapfile size, default: 16g (0 for none)
 USAGE
@@ -23,11 +24,11 @@ die() { echo "error: $*" >&2; exit 1; }
 step() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 
 root="" efi="" disk=""
-user=saifs hostname="" timezone=Europe/London swap=16g
+user=saifs hostname="" keyboard=us timezone=Europe/London swap=16g
 while (( $# )); do
   case $1 in
     -h|--help) usage; exit 0 ;;
-    --root|--efi|--disk|--user|--hostname|--timezone|--swap)
+    --root|--efi|--disk|--user|--hostname|--keyboard|--timezone|--swap)
       (( $# >= 2 )) || die "$1 needs a value"
       declare "${1#--}=$2"; shift 2 ;;
     *) usage >&2; die "unknown option: $1" ;;
@@ -45,6 +46,11 @@ mnt=/mnt
 [[ -n $hostname ]] || { usage >&2; die "give this machine a name with --hostname"; }
 [[ $hostname =~ ^[a-zA-Z0-9-]+$ ]] || die "bad hostname: $hostname"
 [[ $swap =~ ^(0|[0-9]+[mMgG])$ ]] || die "bad swap size: $swap"
+case $keyboard in
+  us) keymap=us ;;
+  gb) keymap=uk ;; # the console has its own name for it
+  *) die "--keyboard must be us or gb" ;;
+esac
 [[ -f /usr/share/zoneinfo/$timezone ]] || die "unknown timezone: $timezone"
 ! mountpoint -q "$mnt" || die "$mnt is in use. To retry after a failure: umount -R $mnt"
 curl -fsS --retry 3 -o /dev/null https://archlinux.org || die "no network (wifi: run iwctl)"
@@ -86,6 +92,7 @@ cat <<INFO
   EFI         ${efi:-new partition on $disk}
   user        $user
   hostname    $hostname
+  keyboard    $keyboard
   timezone    $timezone
   swap        $swap
   packages    ${hardware//$'\n'/ }
@@ -95,6 +102,8 @@ INFO
 read -rp "Type $target to continue: " answer
 [[ $answer == "$target" ]] || die "cancelled, nothing was changed"
 
+# So the password is typed with the same layout as after the install
+loadkeys "$keymap"
 while :; do
   read -rsp "Password for $user and root: " password; echo
   read -rsp "Again: " again; echo
@@ -139,7 +148,22 @@ step "Installing packages"
 systemctl start pacman-init.service
 pacman -Sy --noconfirm --needed archlinux-keyring
 # mkinitcpio runs during the install and wants this one to exist already
-install -Dm644 "$repo/etc/vconsole.conf" "$mnt/etc/vconsole.conf"
+mkdir -p "$mnt/etc/X11/xorg.conf.d"
+cat > "$mnt/etc/vconsole.conf" <<CONF
+KEYMAP=$keymap
+XKBLAYOUT=$keyboard
+XKBMODEL=pc105+inet
+XKBOPTIONS=terminate:ctrl_alt_bksp
+CONF
+cat > "$mnt/etc/X11/xorg.conf.d/00-keyboard.conf" <<CONF
+Section "InputClass"
+        Identifier "system-keyboard"
+        MatchIsKeyboard "on"
+        Option "XkbLayout" "$keyboard"
+        Option "XkbModel" "pc105+inet"
+        Option "XkbOptions" "terminate:ctrl_alt_bksp"
+EndSection
+CONF
 mapfile -t pkgs < <("$repo/pkgs.sh" list)
 pacstrap -K -C "$repo/etc/pacman.conf" "$mnt" "${pkgs[@]}"
 

@@ -40,7 +40,7 @@ include "monitors.kdl"
 input {
     keyboard {
         xkb {
-            layout "us"
+            // Left empty, so niri uses the system layout (localectl)
         }
     }
 

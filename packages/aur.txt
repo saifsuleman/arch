@@ -1,5 +1,6 @@
 bitwarden-bin
 claude-code
+intellij-idea-ultimate-edition
 spotify
 yay
 zen-browser-bin

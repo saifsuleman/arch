@@ -32,6 +32,7 @@ niri
 noctalia
 noto-fonts
 noto-fonts-emoji
+ntfs-3g
 openssh
 os-prober
 papirus-icon-theme
@@ -42,9 +43,11 @@ rust-analyzer
 sddm
 snap-pac
 snapper
+speedtest-cli
 starship
 steam
 sudo
+tailscale
 tmux
 ttf-jetbrains-mono-nerd
 ttf-liberation

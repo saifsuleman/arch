@@ -1,6 +1,7 @@
 bitwarden-bin
 claude-code
 intellij-idea-ultimate-edition
+kotlin-lsp-bin
 spotify
 vtsls
 yay

@@ -20,6 +20,7 @@ hyprland
 i3-wm
 inotify-tools
 jdk-openjdk
+jdk25-openjdk
 linux
 linux-firmware
 lua-language-server

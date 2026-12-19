@@ -3,6 +3,7 @@ return {
   lazy = false,
   config = function()
     vim.opt.completeopt = { "menuone", "noselect", "popup" }
+    vim.diagnostic.config({ virtual_text = true })
 
     vim.lsp.config("lua_ls", {
       cmd = { "lua-language-server" },
@@ -22,11 +23,7 @@ return {
       root_markers = { "Cargo.toml", ".git" },
     })
 
-    vim.lsp.config("kotlin_language_server", {
-      cmd = { "kotlin-language-server" },
-      filetypes = { "kotlin" },
-      root_markers = { "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts", ".git" },
-    })
+    -- kotlin_lsp (JetBrains, AUR: kotlin-lsp-bin) uses nvim-lspconfig's defaults
 
     vim.lsp.config("zls", {
       cmd = { "zls" },
@@ -41,7 +38,7 @@ return {
     })
 
     -- Only enable servers that are actually installed
-    for _, name in ipairs({ "lua_ls", "nil_ls", "rust_analyzer", "kotlin_language_server", "zls", "clangd", "vtsls" }) do
+    for _, name in ipairs({ "lua_ls", "nil_ls", "rust_analyzer", "kotlin_lsp", "zls", "clangd", "vtsls" }) do
       if vim.fn.executable(vim.lsp.config[name].cmd[1]) == 1 then
         vim.lsp.enable(name)
       end

@@ -6,6 +6,8 @@ btrfs-progs
 chezmoi
 clang
 discord
+docker
+docker-compose
 efibootmgr
 fastfetch
 firefox
@@ -37,8 +39,12 @@ ntfs-3g
 openssh
 os-prober
 papirus-icon-theme
+pipewire-alsa
+pipewire-pulse
+playerctl
 reflector
 ripgrep
+rtkit
 rust
 rust-analyzer
 sddm
@@ -54,6 +60,7 @@ ttf-jetbrains-mono-nerd
 ttf-liberation
 vim
 vulkan-icd-loader
+wireplumber
 zed
 zig
 zls

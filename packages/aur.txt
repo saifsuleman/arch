@@ -2,6 +2,7 @@ bitwarden-bin
 claude-code
 intellij-idea-ultimate-edition
 kotlin-lsp-bin
+lunar-client
 spotify
 vtsls
 yay
